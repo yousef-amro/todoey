@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
-import 'Screens/TasksScreen.dart';
+import 'package:provider/provider.dart';
 
-void main() {
-  runApp(const Todoey());
-}
+import 'package:todoey/Screens/TasksScreen.dart';
+import 'package:todoey/models/task_data.dart';
 
-class Todoey extends StatelessWidget {
-  const Todoey({super.key});
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: TasksScreen());
+    return ChangeNotifierProvider<TaskData>(
+      create: (context) => TaskData(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: TasksScreen(),
+      ),
+    );
   }
 }

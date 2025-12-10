@@ -1,43 +1,55 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:todoey/models/task_data.dart';
+import 'package:todoey/models/task.dart';
 
-class AddTaskScreen extends StatefulWidget {
-  const AddTaskScreen({super.key});
+class AddTaskScreen extends StatelessWidget {
+  late String newTaskTitle;
 
-  @override
-  State<AddTaskScreen> createState() => _AddTaskScreenState();
-}
-
-class _AddTaskScreenState extends State<AddTaskScreen> {
+  AddTaskScreen({super.key});
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(30),
-      child: Center(
+      color: Color(0xff757575),
+      child: Container(
+        padding: EdgeInsets.all(20.0),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20.0),
+            topRight: Radius.circular(20.0),
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+          children: <Widget>[
             Text(
-              "Add Task",
+              'Add Task',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 30,
+                fontSize: 30.0,
                 color: Colors.lightBlueAccent,
               ),
             ),
-            TextField(autofocus: true, textAlign: TextAlign.center),
-            SizedBox(height: 20),
-            Container(
-              height: 50,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colors.lightBlueAccent,
-              ),
-              child: RawMaterialButton(
-                onPressed: null,
-                child: Text(
-                  'Add',
-                  style: TextStyle(color: Colors.white, fontSize: 20),
-                ),
+            TextField(
+              autofocus: true,
+              textAlign: TextAlign.center,
+              onChanged: (newText) {
+                newTaskTitle = newText;
+              },
+            ),
+            RawMaterialButton(
+              fillColor: Colors.lightBlueAccent,
+              onPressed: () {
+                Provider.of<TaskData>(
+                  context,
+                  listen: false,
+                ).addTask(newTaskTitle);
+                Navigator.pop(context);
+              },
+              child: Text(
+                'Add',
+                style: TextStyle(color: Colors.white),
               ),
             ),
           ],

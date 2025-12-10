@@ -1,49 +1,36 @@
 import 'package:flutter/material.dart';
 
-class TasksTitle extends StatefulWidget {
-  const TasksTitle({super.key});
+class TaskTile extends StatelessWidget {
+  final bool isChecked;
+  final String taskTitle;
+  final ValueChanged<bool?> onCheckboxChanged;
+  final VoidCallback? onLongPress;
 
-  @override
-  State<TasksTitle> createState() => _TasksTitleState();
-}
-
-class _TasksTitleState extends State<TasksTitle> {
-  bool isChecked = false;
+  const TaskTile({
+    Key? key,
+    required this.isChecked,
+    required this.taskTitle,
+    required this.onCheckboxChanged,
+    this.onLongPress,
+    required Null Function(dynamic checkboxState) checkboxCallback,
+    required Null Function() longPressCallback,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onLongPress: onLongPress,
       title: Text(
-        "Task 1",
+        taskTitle,
         style: TextStyle(
           decoration: isChecked ? TextDecoration.lineThrough : null,
         ),
       ),
-      trailing: TaskCheckbox(isChecked, (bool? newValue) {
-        setState(() {
-          isChecked = newValue ?? false;
-        });
-      }),
-    );
-  }
-}
-
-class TaskCheckbox extends StatelessWidget {
-  const TaskCheckbox(
-    this.checkBoxState,
-    this.toggleCheckBoxState, {
-    super.key,
-  });
-
-  final bool checkBoxState;
-  final Function(bool?) toggleCheckBoxState;
-
-  @override
-  Widget build(BuildContext context) {
-    return Checkbox(
-      activeColor: Colors.lightBlueAccent,
-      value: checkBoxState,
-      onChanged: toggleCheckBoxState,
+      trailing: Checkbox(
+        activeColor: Colors.lightBlueAccent,
+        value: isChecked,
+        onChanged: onCheckboxChanged,
+      ),
     );
   }
 }
